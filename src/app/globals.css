@@ -1,0 +1,284 @@
+
+@import "tailwindcss";
+
+/* =========================================
+   FOOD STALL POS - GLOBAL DESIGN SYSTEM
+========================================= */
+
+:root {
+  --background: #f5f7f6;
+  --foreground: #1f2937;
+  --primary: #14532d;
+  --primary-hover: #166534;
+  --border: #e5e7eb;
+  --muted: #6b7280;
+  --card: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+button,
+a,
+input,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* =========================================
+   RESPONSIVE UTILITIES
+========================================= */
+
+.pos-container {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.pos-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 24px;
+}
+
+.pos-food-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pos-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pos-mobile-nav {
+  display: none;
+}
+
+/* =========================================
+   TABLET - 1024px
+========================================= */
+
+@media (max-width: 1024px) {
+  .pos-grid {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 16px;
+  }
+
+  .pos-food-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================================
+   MOBILE / TABLET - 768px
+========================================= */
+
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+
+  .pos-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pos-food-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .pos-mobile-nav {
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    gap: 8px;
+    padding: 12px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pos-mobile-nav button {
+    flex: 1;
+    min-height: 44px;
+  }
+
+  main {
+    min-width: 0;
+  }
+
+  input,
+  select {
+    min-height: 42px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE - 480px
+========================================= */
+
+@media (max-width: 480px) {
+  .pos-food-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .pos-card {
+    padding: 12px;
+  }
+
+  .pos-container {
+    padding: 12px;
+  }
+
+  .pos-mobile-nav {
+    padding: 8px;
+  }
+
+  .pos-mobile-nav button {
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   RECEIPT PRINTING
+========================================= */
+
+@media print {
+  @page {
+    size: 80mm auto;
+    margin: 3mm;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  .no-print,
+  aside,
+  nav {
+    display: none !important;
+  }
+
+  .receipt-print {
+    display: block !important;
+    width: 100%;
+    color: black;
+    background: white;
+  }
+}
+
+
+/* =========================================
+   YUMFIT KITCHEN RECEIPT
+========================================= */
+
+.receipt-wrapper {
+  width: 100%;
+}
+
+.receipt-print {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.4;
+  color: #000;
+}
+
+@media print {
+  @page {
+    size: 80mm auto;
+    margin: 3mm;
+  }
+
+  html,
+  body {
+    width: 74mm;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .receipt-print,
+  .receipt-print * {
+    visibility: visible !important;
+  }
+
+  .receipt-print {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 74mm !important;
+    max-width: 74mm !important;
+    margin: 0 !important;
+    padding: 2mm !important;
+    box-shadow: none !important;
+    background: white !important;
+    color: black !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
